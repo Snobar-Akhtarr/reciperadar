@@ -7,8 +7,8 @@ A clean, responsive Flutter recipe app built for my Week 1 Internship Task. Brow
 ## 📸 Screenshots
 
 | Home Screen | Recipe Detail |
-| 
-| <img src="screenshots/home.png" width="260" alt="Home Screen"/> | <img src="screenshots/detail.png" width="260" alt="Detail Screen"/> |
+| :---: | :---: |
+| ![Home](assets/screenshots/home.png) | ![Detail](assets/screenshots/detail.png) |
 
 
 
@@ -30,7 +30,7 @@ A clean, responsive Flutter recipe app built for my Week 1 Internship Task. Brow
 
 ## 🚀 How to Run
 
-`
+bash
 git clone https://github.com/Snobar-Akhtarr/reciperadar.git
 cd reciperadar
 flutter pub get
