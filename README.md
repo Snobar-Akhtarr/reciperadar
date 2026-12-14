@@ -1,17 +1,37 @@
-# reciperadar
+# 🍳 RecipeRadar
 
-A new Flutter project.
+A clean, responsive Flutter recipe app built for my Week 1 Internship Task. Browse recipes in a smooth grid and view full ingredients and step-by-step instructions.
 
-## Getting Started
 
-This project is a starting point for a Flutter application.
 
-A few resources to get you started if this is your first Flutter project:
+## 📸 Screenshots
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+| Home Screen | Recipe Detail |
+| 
+| <img src="screenshots/home.png" width="260" alt="Home Screen"/> | <img src="screenshots/detail.png" width="260" alt="Detail Screen"/> |
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+
+
+## ✨ Features
+- 📱 **Responsive Grid:** 2 columns on phones, 3 on tablets, 4 on wide screens
+- 🎨 **Modern UI:** Warm orange Material 3 theme with bold top bar
+- 🃏 **Reusable Card:** Rounded corners with consistent image sizing
+- 📖 **Detail Screen:** Scrollable view with ingredients checklist & instructions
+- ⚡ **Offline Ready:** Local bundled images in `assets/images/`
+
+
+
+## 🛠️ Built With
+- Flutter & Dart
+- Material Design 3
+- `GridView.builder`, `CustomScrollView`, `SliverAppBar`, `MediaQuery`
+
+
+
+## 🚀 How to Run
+
+`
+git clone https://github.com/Snobar-Akhtarr/reciperadar.git
+cd reciperadar
+flutter pub get
+flutter run
