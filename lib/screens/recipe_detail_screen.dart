@@ -1,13 +1,41 @@
 import 'package:flutter/material.dart';
 import '../models/recipe.dart';
 
-class RecipeDetailScreen extends StatelessWidget {
+class RecipeDetailScreen extends StatefulWidget {
   final Recipe recipe;
+  final bool initialFavourite;
+  final VoidCallback onFavouriteToggle;
 
-  const RecipeDetailScreen({super.key, required this.recipe});
+  const RecipeDetailScreen({
+    super.key,
+    required this.recipe,
+    required this.initialFavourite,
+    required this.onFavouriteToggle,
+  });
+
+  @override
+  State<RecipeDetailScreen> createState() => _RecipeDetailScreenState();
+}
+
+class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
+  late bool _isFavourite;
+
+  @override
+  void initState() {
+    super.initState();
+    _isFavourite = widget.initialFavourite;
+  }
+
+  void _toggleFavourite() {
+    setState(() {
+      _isFavourite = !_isFavourite;
+    });
+    widget.onFavouriteToggle();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final recipe = widget.recipe;
     return Scaffold(
       body: CustomScrollView(
         slivers: [
@@ -26,6 +54,21 @@ class RecipeDetailScreen extends StatelessWidget {
                 ),
               ),
             ),
+            actions: [
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: CircleAvatar(
+                  backgroundColor: Colors.white,
+                  child: IconButton(
+                    icon: Icon(
+                      _isFavourite ? Icons.favorite : Icons.favorite_border,
+                      color: const Color(0xFFE85D04),
+                    ),
+                    onPressed: _toggleFavourite,
+                  ),
+                ),
+              ),
+            ],
             flexibleSpace: FlexibleSpaceBar(
               background: Stack(
                 fit: StackFit.expand,

@@ -3,9 +3,17 @@ import '../models/recipe.dart';
 
 class RecipeCard extends StatelessWidget {
   final Recipe recipe;
+  final bool isFavourite;
   final VoidCallback onTap;
+  final VoidCallback onFavouriteToggle;
 
-  const RecipeCard({super.key, required this.recipe, required this.onTap});
+  const RecipeCard({
+    super.key,
+    required this.recipe,
+    required this.isFavourite,
+    required this.onTap,
+    required this.onFavouriteToggle,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -21,15 +29,41 @@ class RecipeCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
-              child: ClipRRect(
-                borderRadius:
-                const BorderRadius.vertical(top: Radius.circular(18)),
-                child: Image.asset(
-                  recipe.imageUrl,
-                  width: double.infinity,
-                  height: double.infinity,
-                  fit: BoxFit.cover,
-                ),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  ClipRRect(
+                    borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(18)),
+                    child: Image.asset(
+                      recipe.imageUrl,
+                      width: double.infinity,
+                      height: double.infinity,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  Positioned(
+                    top: 8,
+                    right: 8,
+                    child: Material(
+                      color: Colors.white.withOpacity(0.92),
+                      shape: const CircleBorder(),
+                      elevation: 2,
+                      child: IconButton(
+                        constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+                        padding: EdgeInsets.zero,
+                        iconSize: 20,
+                        icon: Icon(
+                          isFavourite ? Icons.favorite : Icons.favorite_border,
+                          color: isFavourite
+                              ? const Color(0xFFE85D04)
+                              : Colors.black54,
+                        ),
+                        onPressed: onFavouriteToggle,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
             Padding(
@@ -50,6 +84,8 @@ class RecipeCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     '${recipe.category} · ${recipe.area}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 11,
                       color: Colors.grey.shade600,
