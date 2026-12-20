@@ -1,36 +1,36 @@
 # 🍳 RecipeRadar
 
-A clean, responsive Flutter recipe app built for my Week 1 Internship Task. Browse recipes in a smooth grid and view full ingredients and step-by-step instructions.
+A responsive Flutter recipe app with live search, category filtering, detailed recipe views, and a shared favourites system.
 
+## ✨ Features (Week 1 + Week 2)
 
+- 🔍 **Instant Search:** Filters recipes by name as you type (`TextField` + `setState`)
+- 🏷️ **Category Filter Chips:** Filter by Pasta, Curry, Breakfast, Seafood, Pizza, Fast Food
+- ❤️ **Favourites System:** Toggle hearts on cards and detail screen with live badge count
+- 🔄 **Shared State:** Favourites stored in parent `MainNavigationScreen` so Home & Favourites tabs stay in sync
+- 📱 **Responsive Grid:** 2 columns on phones, 3 on tablets, 4 on wide screens
+- 🧱 **Clean Architecture:** Business logic separated into `RecipeRepository`
+- ⚡ **Offline-Ready Images:** Local assets in `assets/images/`
 
 ## 📸 Screenshots
 
-| Home Screen | Recipe Detail |
+| Search Results | Recipe Detail |
 | :---: | :---: |
-| ![Home](assets/screenshots/home.png) | ![Detail](assets/screenshots/detail.png) |
+| ![Search](assets/screenshots/search_results.png) | ![Detail](assets/screenshots/detail_favourite.png) |
 
-
-
-## ✨ Features
-- 📱 **Responsive Grid:** 2 columns on phones, 3 on tablets, 4 on wide screens
-- 🎨 **Modern UI:** Warm orange Material 3 theme with bold top bar
-- 🃏 **Reusable Card:** Rounded corners with consistent image sizing
-- 📖 **Detail Screen:** Scrollable view with ingredients checklist & instructions
-- ⚡ **Offline Ready:** Local bundled images in `assets/images/`
-
-
+| Favourites Tab | Empty State |
+| :---: | :---: |
+| ![Favourites](assets/screenshots/favourites_tab.png) | ![Empty](assets/screenshots/empty_state.png) |
 
 ## 🛠️ Built With
+
 - Flutter & Dart
 - Material Design 3
-- `GridView.builder`, `CustomScrollView`, `SliverAppBar`, `MediaQuery`
-
-
+- `StatefulWidget`, `setState`, `Navigator.push`, `BottomNavigationBar`
 
 ## 🚀 How to Run
 
-bash
+```bash
 git clone https://github.com/Snobar-Akhtarr/reciperadar.git
 cd reciperadar
 flutter pub get
